@@ -20,6 +20,7 @@ setup(
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
+            'sensor_reader = maze_navigator.sensor_reader:main',
         ],
     },
 )

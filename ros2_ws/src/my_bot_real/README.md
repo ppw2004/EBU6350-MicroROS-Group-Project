@@ -1,9 +1,9 @@
-# my_bot_real（实机包）
+# my_bot_real (physical robot)
 
-- Nav2 实机启动：launch/nav2_real.launch.py（use_sim_time=false，需提供 map_real.yaml 与实机参数）
-- Nav2 参数占位：config/nav2_params_real.yaml（请按传感器/底盘实测调优）
-- 路点配置：config/waypoints_real.yaml（示例，需改成真实坐标）
-- 路点巡航脚本：scripts/nav_waypoints_real.py（Nav2 Simple Commander）
+- Nav2 bringup: launch/nav2_real.launch.py (use_sim_time=false; provide map_real.yaml and tuned params)
+- Nav2 parameters template: config/nav2_params_real.yaml (tune for your sensors/base)
+- Waypoint configuration: config/waypoints_real.yaml (replace with real map coordinates)
+- Waypoint runner: scripts/nav_waypoints_real.py (Nav2 Simple Commander)
 
-用法示例（假设已启动 Nav2 bringup）：
+Example (Nav2 already running):
   ros2 run my_bot_real nav_waypoints_real.py --waypoints $(ros2 pkg prefix my_bot_real)/share/my_bot_real/config/waypoints_real.yaml

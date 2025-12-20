@@ -28,7 +28,6 @@ if(BUILD_TESTING)
 endif()
 
 ament_package()
-# --- 请添加以下内容 ---
 
 install(DIRECTORY
   config
@@ -44,5 +43,3 @@ install(PROGRAMS
   scripts/waypoint_navigator.py
   DESTINATION lib/${PROJECT_NAME}
 )
-
-# --- 添加结束 ---

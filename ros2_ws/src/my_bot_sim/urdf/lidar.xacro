@@ -1,21 +1,20 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-    <!-- 1. 定义雷达关节 (把它装在车顶) -->
+    <!-- Lidar mount joint -->
     <joint name="laser_joint" type="fixed">
         <parent link="chassis"/>
         <child link="laser_frame"/>
-        <!-- xyz决定安装位置：0.1是靠前，0.175是高度(必须高于车身0.15) -->
+        <!-- Position lidar above chassis -->
         <origin xyz="0.1 0 0.175" rpy="0 0 0"/>
     </joint>
 
-    <!-- 2. 定义雷达实体 (物理形状) -->
+    <!-- Lidar visual/collision -->
     <link name="laser_frame">
         <visual>
             <geometry>
                 <cylinder radius="0.05" length="0.04"/>
             </geometry>
-            <!-- 这是 RViz 里的红色 -->
             <material name="red">
                 <color rgba="1 0 0 1"/>
             </material>
@@ -31,12 +30,12 @@
         </inertial>
     </link>
 
-    <!-- 3. Gazebo 里的红色 (没有这一段，雷达在 Gazebo 里就是白色的或者隐形的) -->
+    <!-- Gazebo material override -->
     <gazebo reference="laser_frame">
         <material>Gazebo/Red</material>
     </gazebo>
 
-    <!-- 4. 雷达传感器插件 (没有这一段，它就是个摆设，没有数据) -->
+    <!-- Lidar sensor plugin -->
     <gazebo reference="laser_frame">
         <sensor name="laser" type="ray">
             <pose> 0 0 0 0 0 0 </pose>

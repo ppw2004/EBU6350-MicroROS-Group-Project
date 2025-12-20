@@ -1,0 +1,7 @@
+image: perfect_map.png
+mode: trinary
+resolution: 0.0058  # <--- ⚠️ 这个数字需要你自己算！(见下方公式)
+origin: [-1.856, -1.856, 0.0] # <--- ⚠️ 这个坐标需要微调！(见下方解释)
+negate: 0
+occupied_thresh: 0.65
+free_thresh: 0.196
